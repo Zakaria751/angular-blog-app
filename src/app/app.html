@@ -1,0 +1,40 @@
+<div class="page">
+  <header class="page-header">
+    <h1>Blog</h1>
+    <button type="button" class="btn-reload" (click)="loadPosts()">Reload</button>
+  </header>
+
+  <app-post-form (postAdded)="onPostAdded($event)"></app-post-form>
+
+  <div class="filters">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search posts by title..."
+      [(ngModel)]="searchTerm"
+    />
+
+    <select class="user-filter" [(ngModel)]="filterUserId">
+      <option [ngValue]="null">All Users</option>
+      @for (user of users; track user.id) {
+        <option [ngValue]="user.id">{{ user.name }}</option>
+      }
+    </select>
+  </div>
+
+  <app-post-list
+    [posts]="filteredPosts"
+    [loading]="loadingPosts"
+    [selectedPostId]="selectedPost?.id ?? null"
+    (selectPost)="onSelectPost($event)"
+    (deletePost)="onDeletePost($event)"
+  ></app-post-list>
+
+  <app-post-details
+    [post]="selectedPost"
+    [author]="selectedPost ? authorOf(selectedPost) : null"
+    [comments]="comments"
+    [commentsLoading]="commentsLoading"
+    (close)="onCloseDetails()"
+  ></app-post-details>
+</div>

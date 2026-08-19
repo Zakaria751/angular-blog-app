@@ -1,0 +1,80 @@
+.status-message {
+  padding: 20px 0;
+  font-size: 0.95rem;
+  color: #666666;
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.post-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.post-row.selected {
+  background: #fafafa;
+}
+
+.post-row.long-post .post-text h3::after {
+  content: " (long)";
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #999999;
+}
+
+.post-text {
+  cursor: pointer;
+  flex: 1;
+}
+
+.post-text h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.post-text p {
+  margin: 0;
+  color: #555555;
+  font-size: 0.88rem;
+}
+
+.post-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn {
+  border: 1px solid #111111;
+  background: none;
+  border-radius: 0;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.btn-view {
+  color: #111111;
+}
+
+.btn-view:hover {
+  background: #111111;
+  color: #fff;
+}
+
+.btn-delete {
+  color: #b00020;
+  border-color: #b00020;
+}
+
+.btn-delete:hover {
+  background: #b00020;
+  color: #fff;
+}

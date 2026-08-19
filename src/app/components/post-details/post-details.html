@@ -1,0 +1,31 @@
+@if (post) {
+  <div class="details-panel">
+    <button type="button" class="btn-close" (click)="onClose()">Close</button>
+
+    <h2>{{ post.title }}</h2>
+
+    @if (author) {
+      <p class="author">
+        By <strong>{{ author.name }}</strong> ({{ author.email }})
+      </p>
+    }
+
+    <p class="body">{{ post.body }}</p>
+
+    <h4>Comments</h4>
+    @if (commentsLoading) {
+      <p class="status-message">Loading comments...</p>
+    } @else if (comments.length === 0) {
+      <p class="status-message">No comments yet.</p>
+    } @else {
+      <ul class="comment-list">
+        @for (comment of comments; track comment.id) {
+          <li>
+            <strong>{{ comment.name }}</strong>
+            <p>{{ comment.body }}</p>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+}
